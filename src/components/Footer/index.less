@@ -1,0 +1,157 @@
+.footer {
+  background-color: #0b1a33;
+  color: #ffffff;
+  padding: 48px 0 0;
+  margin-top: 64px;
+}
+
+.footerContent {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footerSection {
+  padding-bottom: 8px;
+}
+
+.footerTitle {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 22px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footerList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    margin-bottom: 12px;
+  }
+}
+
+.footerLink {
+  color: #d4dce6 !important;
+  font-size: 14px;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+
+  &:hover {
+    color: #ffffff !important;
+  }
+}
+
+.footerIcon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.appButton {
+  display: block;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.appBadge {
+  height: 40px;
+  width: auto;
+}
+
+.qrCode {
+  margin-top: 20px;
+}
+
+.qrImage {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  display: block;
+  background-color: #ffffff;
+}
+
+.socialLink {
+  color: #d4dce6;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+
+  &:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  margin-top: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.copyright {
+  color: #d4dce6;
+  font-size: 14px;
+
+  strong {
+    color: #ffffff;
+  }
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.bottomLink {
+  color: #d4dce6 !important;
+  font-size: 14px;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #ffffff !important;
+  }
+}
+
+.dmcaBadge {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 32px 0 0;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .footerLinks {
+    width: 100%;
+  }
+}

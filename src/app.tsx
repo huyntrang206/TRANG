@@ -3,9 +3,10 @@ import {
   InfoCircleOutlined,
   LoginOutlined,
 } from '@ant-design/icons';
+import { history } from '@umijs/max';
 import { Badge, Button, Input, Space } from 'antd';
+import React from 'react';
 
-// 全局初始化数据配置
 export async function getInitialState(): Promise<{ name: string }> {
   return { name: '@umijs/max' };
 }
@@ -15,21 +16,45 @@ export const layout = () => {
     logo: 'https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg',
     title: 'QStack',
     layout: 'top',
-    contentWidth: 'Fixed',
+    contentWidth: 'Fluid',
+    contentStyle: { padding: 0, margin: 0 },
     fixedHeader: true,
     navTheme: 'light',
-    colorPrimary: '#5488c7', // Viblo style blue
+    colorPrimary: '#5488c7',
     token: {
       header: {
-        heightLayoutHeader: 64, // Tăng height navbar
+        heightLayoutHeader: 64,
       },
-      bgLayout: '#ffffff', // Background trang màu trắng
+      bgLayout: '#ffffff',
       pageContainer: {
         colorBgPageContainer: '#ffffff',
       },
     },
     menu: {
       locale: false,
+    },
+    menuItemRender: (menuItemProps: any, defaultDom: React.ReactNode) => {
+      const currentPath = history.location.pathname;
+      const isActive =
+        currentPath === menuItemProps.path ||
+        (menuItemProps.path === '/home' && currentPath === '/');
+
+      return (
+        <span
+          onClick={() => {
+            if (menuItemProps.path) {
+              history.push(menuItemProps.path);
+            }
+          }}
+          style={{
+            fontWeight: isActive ? 600 : 400,
+            color: isActive ? '#5488c7' : 'inherit',
+            cursor: 'pointer',
+          }}
+        >
+          {defaultDom}
+        </span>
+      );
     },
     rightContentRender: () => (
       <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
@@ -74,5 +99,19 @@ export const layout = () => {
         </Space>
       </div>
     ),
+    childrenRender: (children: React.ReactNode) => {
+      return (
+        <>
+          <div style={{ width: '100%', background: '#09081e' }}>
+            <img
+              src="/banner-mayfest.png"
+              alt="Mayfest Banner"
+              style={{ display: 'block', width: '100%', objectFit: 'cover' }}
+            />
+          </div>
+          {children}
+        </>
+      );
+    },
   };
 };

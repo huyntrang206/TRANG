@@ -1,5 +1,7 @@
 .container {
-  padding: 16px 24px;
+  padding: 32px 0;
+  max-width: 1140px;
+  margin: 0 auto;
   background-color: #fff;
   min-height: calc(100vh - 56px);
 
@@ -13,6 +15,15 @@
 
 .feedContainer {
   background: #fff;
+  padding-right: 12px;
+}
+
+.paginationWrapper {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-right: 12px;
 }
 
 .postItem {
@@ -67,6 +78,19 @@
 
 .sidebar {
   padding-left: 12px;
+  position: sticky;
+  top: 88px;
+  height: calc(100vh - 88px);
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 4px;
+  }
 
   .widget {
     .widgetTitle {

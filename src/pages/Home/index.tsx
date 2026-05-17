@@ -1,12 +1,28 @@
+import Footer from '@/components/Footer';
 import {
   BookOutlined,
+  EditFilled,
+  EyeFilled,
   EyeOutlined,
   MessageOutlined,
+  PlusOutlined,
   PushpinFilled,
+  StarFilled,
+  TeamOutlined,
   UpOutlined,
 } from '@ant-design/icons';
 import { history } from '@umijs/max';
-import { Avatar, Col, Divider, Row, Space, Tag, Typography } from 'antd';
+import {
+  Avatar,
+  Button,
+  Col,
+  Divider,
+  Pagination,
+  Row,
+  Space,
+  Tag,
+  Typography,
+} from 'antd';
 import styles from './index.less';
 
 const { Title, Text, Paragraph } = Typography;
@@ -15,7 +31,7 @@ const mockPosts = [
   {
     id: 1,
     author: 'QStack Announcer',
-    avatar: 'V',
+    avatar: 'S',
     time: 'Thứ Sáu, 3:00 CH',
     readTime: '2 phút đọc',
     title:
@@ -26,7 +42,7 @@ const mockPosts = [
   {
     id: 2,
     author: 'QStack Announcer',
-    avatar: 'V',
+    avatar: 'S',
     time: 'Thứ Năm, 4:57 CH',
     readTime: '3 phút đọc',
     title:
@@ -37,7 +53,7 @@ const mockPosts = [
   {
     id: 3,
     author: 'QStack Announcer',
-    avatar: 'V',
+    avatar: 'S',
     time: 'Tháng 4 24, 4:00 CH',
     readTime: '5 phút đọc',
     title:
@@ -66,7 +82,8 @@ const mockPosts = [
   {
     id: 5,
     author: 'Nguyễn Huy Hoàng',
-    avatar: 'https://i.pravatar.cc/150?u=hoang',
+    avatar:
+      'https://www.o-study.net/wp-content/uploads/2026/04/hinh-avatar-meo-vo-tri.jpg',
     time: 'khoảng 6 giờ trước',
     readTime: '9 phút đọc',
     title:
@@ -83,12 +100,12 @@ const mockPosts = [
   },
   {
     id: 6,
-    author: 'Mr Hyu',
-    avatar: 'https://i.pravatar.cc/150?u=hyu',
+    author: 'Jerry Tập Code',
+    avatar: 'https://betapto.edu.vn/upload/2025/06/meme-jerry-033.webp',
     time: 'khoảng 7 giờ trước',
     readTime: '6 phút đọc',
     title:
-      '🚀 Từ Java Backend Developer đến AI-Augmented Developer: Tôi dùng GPT/Codex để code nhanh hơn, đỡ "toang" hơn như thế nào?',
+      ' Từ Java Backend Developer đến AI-Augmented Developer: Tôi dùng GPT/Codex để code nhanh hơn, đỡ "toang" hơn như thế nào?',
     tags: [
       'MAYFEST2026',
       'Java',
@@ -102,11 +119,12 @@ const mockPosts = [
   {
     id: 7,
     author: 'fatfish',
-    avatar: 'https://i.pravatar.cc/150?u=fatfish',
+    avatar:
+      'https://mautranhve.vn/wp-content/uploads/2025/10/avatar-fb-vo-tri.jpg',
     time: 'khoảng 7 giờ trước',
     readTime: '7 phút đọc',
     title:
-      '🧠 Red Team AI: Khi mỗi AI là một cánh cửa sập – Phần 2: Góc nhìn phân tích kỹ thuật',
+      ' Red Team AI: Khi mỗi AI là một cánh cửa sập – Phần 2: Góc nhìn phân tích kỹ thuật',
     tags: ['MAYFEST2026', 'redteam AI', 'multi AI Agent'],
     pinned: false,
     stats: { views: 36, bookmarks: 3, comments: 1, upvotes: 3 },
@@ -114,7 +132,8 @@ const mockPosts = [
   {
     id: 8,
     author: 'Anh Tuan',
-    avatar: 'https://i.pravatar.cc/150?u=anhtuan',
+    avatar:
+      'https://cdn2.fptshop.com.vn/unsafe/Avatar_Facebook_dep_1_210f53f297.jpg',
     time: 'khoảng 7 giờ trước',
     readTime: '9 phút đọc',
     title:
@@ -168,14 +187,15 @@ const mockTopAuthors = [
   {
     id: 2,
     name: 'Minh Trí',
-    avatar: 'https://i.pravatar.cc/150?u=minhtri',
+    avatar:
+      'https://mautranhve.vn/wp-content/uploads/2025/10/avatar-fb-vo-tri-nam.jpg',
     handle: '@minhtri.dev',
     posts: 97,
   },
   {
     id: 3,
     name: 'Hồng Nhung',
-    avatar: 'https://i.pravatar.cc/150?u=hongnhung',
+    avatar: 'https://i.ytimg.com/vi/gieefCit9BU/mqdefault.jpg',
     handle: '@nhung.nt',
     posts: 85,
   },
@@ -188,9 +208,10 @@ const mockTopAuthors = [
   },
   {
     id: 5,
-    name: 'Russell Walker',
-    avatar: 'https://i.pravatar.cc/150?u=russell',
-    handle: '@rwalker',
+    name: 'Thế Thì Chịu',
+    avatar:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGn0ETpflRtvMruxeTCFnT34lP191eTaPjgA&s',
+    handle: '@hackker',
     posts: 61,
   },
 ];
@@ -208,232 +229,293 @@ const mockPopularTags = [
 
 const HomePage = () => {
   return (
-    <div className={styles.container}>
-      <Row gutter={48}>
-        {/* Left Column - Main Feed */}
-        <Col xs={24} md={16}>
-          <div className={styles.feedContainer}>
-            {mockPosts.map((post, index) => (
-              <div key={post.id} className={styles.postItem}>
-                {index !== 0 && <Divider className={styles.divider} />}
-                <Row wrap={false}>
-                  <Col flex="64px" style={{ textAlign: 'center' }}>
-                    {post.avatar.length === 1 ? (
-                      <Avatar
-                        size={48}
-                        style={{
-                          backgroundColor: '#fff',
-                          color: '#5488c7',
-                          fontSize: 28,
-                          border: '1px solid #e8e8e8',
-                        }}
-                      >
-                        {post.avatar}
-                      </Avatar>
-                    ) : (
-                      <Avatar size={48} src={post.avatar} />
-                    )}
-                  </Col>
-                  <Col flex="auto">
-                    <div className={styles.postMeta}>
-                      <Space size="small">
-                        <Text className={styles.author}>{post.author}</Text>
-                        <Text type="secondary" className={styles.metaText}>
-                          {post.time}
-                        </Text>
-                        <Text type="secondary" className={styles.metaText}>
-                          -
-                        </Text>
-                        <Text type="secondary" className={styles.metaText}>
-                          {post.readTime}
-                        </Text>
-                        <Text type="secondary" className={styles.metaText}>
-                          🔗
-                        </Text>
-                      </Space>
-                      {post.pinned && (
-                        <PushpinFilled style={{ color: '#5488c7' }} />
-                      )}
-                    </div>
-                    <Title
-                      level={4}
-                      className={styles.postTitle}
-                      onClick={() => history.push(`/post/${post.id}`)}
-                    >
-                      {post.title}
-                    </Title>
-                    <div
-                      className={styles.tags}
-                      style={{ marginBottom: post.stats ? 16 : 0 }}
-                    >
-                      {post.tags.map((tag) => (
-                        <Tag
-                          key={tag}
-                          color={tag.includes('MAY') ? 'magenta' : 'default'}
-                          className={styles.tag}
+    <>
+      <div className={styles.container}>
+        <Row gutter={48}>
+          {/* Left Column - Main Feed */}
+          <Col xs={24} md={17}>
+            <div className={styles.feedContainer}>
+              {mockPosts.map((post, index) => (
+                <div key={post.id} className={styles.postItem}>
+                  {index !== 0 && <Divider className={styles.divider} />}
+                  <Row wrap={false}>
+                    <Col flex="64px" style={{ textAlign: 'center' }}>
+                      {post.avatar.length === 1 ? (
+                        <Avatar
+                          size={48}
+                          style={{
+                            backgroundColor: '#fff',
+                            color: '#5488c7',
+                            fontSize: 28,
+                            border: '1px solid #e8e8e8',
+                          }}
                         >
-                          {tag}
-                        </Tag>
-                      ))}
-                    </div>
-                    {post.stats && (
-                      <div
-                        className={styles.postStats}
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          color: '#8c8c8c',
-                          fontSize: 14,
-                          marginTop: 8,
-                        }}
-                      >
-                        <Space size="large">
-                          <span
-                            style={{
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 6,
-                            }}
-                          >
-                            <EyeOutlined /> {post.stats.views}
-                          </span>
-                          <span
-                            style={{
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 6,
-                            }}
-                          >
-                            <BookOutlined /> {post.stats.bookmarks}
-                          </span>
-                          <span
-                            style={{
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 6,
-                            }}
-                          >
-                            <MessageOutlined /> {post.stats.comments}
-                          </span>
+                          {post.avatar}
+                        </Avatar>
+                      ) : (
+                        <Avatar size={48} src={post.avatar} />
+                      )}
+                    </Col>
+                    <Col flex="auto">
+                      <div className={styles.postMeta}>
+                        <Space size="small">
+                          <Text className={styles.author}>{post.author}</Text>
+                          <Text type="secondary" className={styles.metaText}>
+                            {post.time}
+                          </Text>
+                          <Text type="secondary" className={styles.metaText}>
+                            -
+                          </Text>
+                          <Text type="secondary" className={styles.metaText}>
+                            {post.readTime}
+                          </Text>
+                          <Text type="secondary" className={styles.metaText}>
+                            🔗
+                          </Text>
                         </Space>
-                        <Space>
-                          <span
-                            style={{
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 6,
-                            }}
-                          >
-                            <UpOutlined /> {post.stats.upvotes}
-                          </span>
-                        </Space>
+                        {post.pinned && (
+                          <PushpinFilled style={{ color: '#5488c7' }} />
+                        )}
                       </div>
-                    )}
-                  </Col>
-                </Row>
+                      <Title
+                        level={4}
+                        className={styles.postTitle}
+                        onClick={() => history.push(`/post/${post.id}`)}
+                      >
+                        {post.title}
+                      </Title>
+                      <div
+                        className={styles.tags}
+                        style={{ marginBottom: post.stats ? 16 : 0 }}
+                      >
+                        {post.tags.map((tag) => (
+                          <Tag
+                            key={tag}
+                            color={tag.includes('MAY') ? 'magenta' : 'default'}
+                            className={styles.tag}
+                          >
+                            {tag}
+                          </Tag>
+                        ))}
+                      </div>
+                      {post.stats && (
+                        <div
+                          className={styles.postStats}
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            color: '#8c8c8c',
+                            fontSize: 14,
+                            marginTop: 8,
+                          }}
+                        >
+                          <Space size="large">
+                            <span
+                              style={{
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 6,
+                              }}
+                            >
+                              <EyeOutlined /> {post.stats.views}
+                            </span>
+                            <span
+                              style={{
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 6,
+                              }}
+                            >
+                              <BookOutlined /> {post.stats.bookmarks}
+                            </span>
+                            <span
+                              style={{
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 6,
+                              }}
+                            >
+                              <MessageOutlined /> {post.stats.comments}
+                            </span>
+                          </Space>
+                          <Space>
+                            <span
+                              style={{
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 6,
+                              }}
+                            >
+                              <UpOutlined /> {post.stats.upvotes}
+                            </span>
+                          </Space>
+                        </div>
+                      )}
+                    </Col>
+                  </Row>
+                </div>
+              ))}
+              <div className={styles.paginationWrapper}>
+                <Pagination
+                  defaultCurrent={1}
+                  total={22110}
+                  showSizeChanger={false}
+                />
               </div>
-            ))}
-          </div>
-        </Col>
+            </div>
+          </Col>
 
-        {/* Right Column - Sidebar */}
-        <Col xs={24} md={8}>
-          <div className={styles.sidebar}>
-            <div className={styles.widget}>
-              <Title level={5} className={styles.widgetTitle}>
-                CÂU HỎI MỚI NHẤT
-              </Title>
-              <Divider className={styles.widgetDivider} />
+          {/* Right Column - Sidebar */}
+          <Col xs={24} md={7}>
+            <div className={styles.sidebar}>
+              <div className={styles.widget}>
+                <Title level={5} className={styles.widgetTitle}>
+                  CÂU HỎI MỚI NHẤT
+                </Title>
+                <Divider className={styles.widgetDivider} />
 
-              <div className={styles.widgetContent}>
-                {mockSidebarQuestions.map((q, i) => (
-                  <div key={q.id} className={styles.questionItem}>
-                    {i !== 0 && <Divider className={styles.questionDivider} />}
-                    <Paragraph
-                      className={styles.questionTitle}
-                      ellipsis={{ rows: 2 }}
-                    >
-                      {q.title}
-                    </Paragraph>
-                    <Space size="middle" className={styles.questionStats}>
-                      <span className={styles.stat}>
-                        <UpOutlined /> {q.votes}
-                      </span>
-                      <span className={styles.stat}>
-                        <MessageOutlined /> {q.answers}
-                      </span>
-                      <span className={styles.stat}>
-                        <EyeOutlined /> {q.views}
-                      </span>
-                      <span className={styles.stat}>
-                        <MessageOutlined /> {q.comments}
-                      </span>
-                    </Space>
-                    <div style={{ marginTop: 4 }}>
-                      <Text type="secondary" className={styles.questionAuthor}>
-                        {q.author}
-                      </Text>
+                <div className={styles.widgetContent}>
+                  {mockSidebarQuestions.map((q, i) => (
+                    <div key={q.id} className={styles.questionItem}>
+                      {i !== 0 && (
+                        <Divider className={styles.questionDivider} />
+                      )}
+                      <Paragraph
+                        className={styles.questionTitle}
+                        ellipsis={{ rows: 2 }}
+                      >
+                        {q.title}
+                      </Paragraph>
+                      <Space size="middle" className={styles.questionStats}>
+                        <span className={styles.stat}>
+                          <UpOutlined /> {q.votes}
+                        </span>
+                        <span className={styles.stat}>
+                          <MessageOutlined /> {q.answers}
+                        </span>
+                        <span className={styles.stat}>
+                          <EyeOutlined /> {q.views}
+                        </span>
+                        <span className={styles.stat}>
+                          <MessageOutlined /> {q.comments}
+                        </span>
+                      </Space>
+                      <div style={{ marginTop: 4 }}>
+                        <Text
+                          type="secondary"
+                          className={styles.questionAuthor}
+                        >
+                          {q.author}
+                        </Text>
+                      </div>
                     </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className={styles.widget} style={{ marginTop: 32 }}>
+                <Title level={5} className={styles.widgetTitle}>
+                  CÁC TÁC GIẢ HÀNG ĐẦU
+                </Title>
+                <Divider className={styles.widgetDivider} />
+                {mockTopAuthors.map((author, i) => (
+                  <div
+                    key={author.id}
+                    className={styles.authorItem}
+                    style={{ padding: '16px 0' }}
+                  >
+                    {i !== 0 && <Divider style={{ margin: '0 0 16px 0' }} />}
+                    <Row wrap={false} gutter={16}>
+                      <Col>
+                        <Avatar src={author.avatar} size={48} />
+                      </Col>
+                      <Col flex="auto">
+                        <div style={{ marginBottom: 4 }}>
+                          <Text
+                            className={styles.author}
+                            style={{ display: 'block', fontSize: 15 }}
+                          >
+                            {author.name}
+                          </Text>
+                          <Text type="secondary" style={{ fontSize: 13 }}>
+                            {author.handle}
+                          </Text>
+                        </div>
+                        <Button
+                          size="small"
+                          icon={<PlusOutlined />}
+                          style={{
+                            color: '#5488c7',
+                            borderColor: '#5488c7',
+                            marginBottom: 12,
+                            borderRadius: 4,
+                            fontWeight: 500,
+                          }}
+                        >
+                          Theo dõi
+                        </Button>
+                        <div style={{ color: '#8c8c8c', fontSize: 13 }}>
+                          <Space size="middle">
+                            <span>
+                              <StarFilled
+                                style={{ color: '#bfbfbf', marginRight: 4 }}
+                              />{' '}
+                              1.4K
+                            </span>
+                            <span>
+                              <EditFilled
+                                style={{ color: '#bfbfbf', marginRight: 4 }}
+                              />{' '}
+                              30
+                            </span>
+                            <span>
+                              <TeamOutlined
+                                style={{ color: '#bfbfbf', marginRight: 4 }}
+                              />{' '}
+                              22
+                            </span>
+                            <span>
+                              <EyeFilled
+                                style={{ color: '#bfbfbf', marginRight: 4 }}
+                              />{' '}
+                              6.5K
+                            </span>
+                          </Space>
+                        </div>
+                      </Col>
+                    </Row>
                   </div>
                 ))}
               </div>
-            </div>
 
-            <div className={styles.widget} style={{ marginTop: 32 }}>
-              <Title level={5} className={styles.widgetTitle}>
-                CÁC TÁC GIẢ HÀNG ĐẦU
-              </Title>
-              <Divider className={styles.widgetDivider} />
-              {mockTopAuthors.map((author, i) => (
-                <div key={author.id} className={styles.authorItem}>
-                  {i !== 0 && <Divider className={styles.questionDivider} />}
-                  <Space align="center">
-                    <Avatar src={author.avatar} size={36} />
-                    <div>
-                      <div>
-                        <Text className={styles.author}>{author.name}</Text>
-                      </div>
-                      <Text type="secondary" style={{ fontSize: 12 }}>
-                        {author.handle}
-                      </Text>
-                    </div>
+              <div className={styles.widget} style={{ marginTop: 32 }}>
+                <Title level={5} className={styles.widgetTitle}>
+                  TAGS PHỔ BIẾN
+                </Title>
+                <Divider className={styles.widgetDivider} />
+                <div className={styles.tagsCloud}>
+                  {mockPopularTags.map((tag) => (
                     <Tag
-                      color="blue"
-                      style={{ marginLeft: 'auto', fontSize: 11 }}
+                      key={tag.name}
+                      className={styles.cloudTag}
+                      color="default"
                     >
-                      {author.posts} bài
+                      {tag.name}{' '}
+                      <span className={styles.tagCount}>{tag.count}</span>
                     </Tag>
-                  </Space>
+                  ))}
                 </div>
-              ))}
-            </div>
-
-            <div className={styles.widget} style={{ marginTop: 32 }}>
-              <Title level={5} className={styles.widgetTitle}>
-                TAGS PHỔ BIẾN
-              </Title>
-              <Divider className={styles.widgetDivider} />
-              <div className={styles.tagsCloud}>
-                {mockPopularTags.map((tag) => (
-                  <Tag
-                    key={tag.name}
-                    className={styles.cloudTag}
-                    color="default"
-                  >
-                    {tag.name}{' '}
-                    <span className={styles.tagCount}>{tag.count}</span>
-                  </Tag>
-                ))}
               </div>
             </div>
-          </div>
-        </Col>
-      </Row>
-    </div>
+          </Col>
+        </Row>
+      </div>
+      <Footer />
+    </>
   );
 };
 
