@@ -12,7 +12,12 @@ export default defineConfig({
   routes: [
     {
       path: '/',
-      redirect: '/home',
+      redirect: '/dashboard',
+    },
+    {
+      name: 'Dashboard',
+      path: '/dashboard',
+      component: './Dashboard',
     },
     {
       name: 'Bài Viết',

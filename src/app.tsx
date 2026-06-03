@@ -1,10 +1,11 @@
 import {
   AppstoreOutlined,
+  BellOutlined,
   InfoCircleOutlined,
   LoginOutlined,
 } from '@ant-design/icons';
 import { history } from '@umijs/max';
-import { Badge, Button, Input, Space } from 'antd';
+import { Badge, Button, Dropdown, Input, Space } from 'antd';
 import React from 'react';
 
 export async function getInitialState(): Promise<{ name: string }> {
@@ -12,11 +13,33 @@ export async function getInitialState(): Promise<{ name: string }> {
 }
 
 export const layout = () => {
-  return {
+  const notificationItems = [
+    {
+      key: '1',
+      label: (
+        <div style={{ padding: 10 }}>
+          <div style={{ fontWeight: 600, marginBlockEnd: 6 }}>3 thông báo mới</div>
+          <div style={{ color: '#595959', fontSize: 13 }}>
+            Xem nhanh trạng thái bài viết và bình luận.
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: '2',
+      label: 'Bài viết mới đã được duyệt',
+    },
+    {
+      key: '3',
+      label: 'Có 12 người theo dõi bạn',
+    },
+  ];
+
+  const layoutConfig = {
     logo: 'https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg',
     title: 'QStack',
     layout: 'top',
-    contentWidth: 'Fluid',
+    ['contentWidth']: 'Fluid',
     contentStyle: { padding: 0, margin: 0 },
     fixedHeader: true,
     navTheme: 'light',
@@ -57,10 +80,10 @@ export const layout = () => {
       );
     },
     rightContentRender: () => (
-      <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+      <div style={{ display: 'flex', alignItems: 'center', blockSize: '100%' }}>
         <Input.Search
           placeholder="Tìm kiếm trên QStack..."
-          style={{ width: 360, marginRight: 24 }}
+          style={{ inlineSize: 360, insetInlineEnd: 24 }}
           enterButton={true}
           size="large"
         />
@@ -75,20 +98,20 @@ export const layout = () => {
             <img
               src="https://flagcdn.com/w20/vn.png"
               alt="VN"
-              style={{ width: 20, height: 15 }}
+              style={{ inlineSize: 20, blockSize: 15 }}
             />
             <span style={{ fontWeight: 600, color: '#666', fontSize: 13 }}>
               VI
             </span>
           </Space>
-          <Badge count="new" size="small" offset={[-5, 5]} color="#f5222d">
-            <Button
-              type="text"
-              icon={
-                <AppstoreOutlined style={{ fontSize: 18, color: '#888' }} />
-              }
-            />
-          </Badge>
+          <Dropdown menu={{ items: notificationItems }} trigger={['click']} placement="bottomRight">
+            <Badge count={3} size="small" offset={[-5, 5]} color="#f5222d">
+              <Button
+                type="text"
+                icon={<BellOutlined style={{ fontSize: 18, color: '#888' }} />}
+              />
+            </Badge>
+          </Dropdown>
           <Button
             type="text"
             icon={<LoginOutlined />}
@@ -102,11 +125,11 @@ export const layout = () => {
     childrenRender: (children: React.ReactNode) => {
       return (
         <>
-          <div style={{ width: '100%', background: '#09081e' }}>
+          <div style={{ inlineSize: '100%', background: '#09081e' }}>
             <img
               src="/banner-mayfest.png"
               alt="Mayfest Banner"
-              style={{ display: 'block', width: '100%', objectFit: 'cover' }}
+              style={{ display: 'block', inlineSize: '100%', objectFit: 'cover' }}
             />
           </div>
           {children}
@@ -114,4 +137,5 @@ export const layout = () => {
       );
     },
   };
+  return layoutConfig;
 };
