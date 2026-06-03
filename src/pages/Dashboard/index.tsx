@@ -310,18 +310,18 @@ const DashboardPage = () => {
 
   return (
     <div className={styles.dashboardContainer}>
-      {/* Header - chỉ giữ tiêu đề */}
+      {}
       <div className={styles.adminHeader}>
         <div className={styles.headerLeft}>
           <h1 className={styles.headerTitle}>Bảng Điều Khiển</h1>
         </div>
       </div>
 
-      {/* Main Content - full width, không có sidebar */}
+      {}
       <Row gutter={[16, 16]} style={{ marginTop: '24px' }}>
         <Col xs={24}>
           <div className={styles.mainContent}>
-            {/* Row 1: Statistics Cards */}
+            {}
             <Row gutter={[16, 16]} className={styles.statisticsRow}>
               <Col xs={12} sm={8} md={6} lg={4} className={styles.statCol}>
                 <Card className={styles.statCard} bordered={false}>
