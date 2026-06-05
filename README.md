@@ -62,3 +62,4 @@ Quá trình build sẽ tạo ra thư mục `dist` chứa các file tĩnh (HTML, 
 
 - `pnpm run format`: Format lại code cho chuẩn bằng Prettier.
 - `pnpm run setup`: Sinh ra các file type và cấu hình tạm của umi vào thư mục `.umi` (Thường được tự động chạy sau khi `install`).
+"# TRANG"  
